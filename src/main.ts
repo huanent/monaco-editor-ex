@@ -46,7 +46,7 @@ useJavascriptInHtmlSuggestFilter((_uri, _range, suggestions) => {
 useModuleSuggest({
   triggerCharacters: ["m", ".", "/"],
   async callback() {
-    return ["module2.mylib", "module.mylib", "file:///abc", "file:///user/index"]
+    return ["module2.mylib", "module.mylib", "file:///main.tsx", "file:///user/index"]
   }
 })
 
@@ -142,7 +142,7 @@ export const customObject={
 const model = monaco.editor.createModel(`
 import {} from "./myModule.tsx"
 
-`, "typescript", monaco.Uri.file("/main.ts"))
+`, "typescript", monaco.Uri.file("/main.tsx"))
 
 monaco.editor.create(document.querySelector("#app")!, {
   model

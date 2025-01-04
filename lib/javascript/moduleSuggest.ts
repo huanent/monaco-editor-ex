@@ -83,7 +83,7 @@ export async function getModuleSuggest(model: editor.ITextModel, position: Posit
         const { basePath, relative } = getBasePath(key!, prefix);
 
         for (const item of suggestions) {
-            if (getModuleKey(item) == currentModelPath) continue;
+            if (item == currentModelPath) continue;
             let label = item;
             let insertText = item;
             let kind = monaco.languages.CompletionItemKind.Module;
