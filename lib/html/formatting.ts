@@ -16,7 +16,7 @@ export async function htmlFormat(html: string, options?: languages.FormattingOpt
         let htmlRange = toLsRange(htmlModel.getFullModelRange());
         const htmlService = getHtmlService();
         const htmlEdits = htmlService.format(modelToDocument(htmlModel), htmlRange, {})
-        htmlModel.applyEdits(htmlEdits.map(m => toTextEdit(m)))
+        htmlModel.applyEdits(htmlEdits.map((m: any) => toTextEdit(m)))
         const ranges = htmlRegionCache.get(htmlModel).getLanguageRanges(htmlRange);
         const javascriptEdits: languages.TextEdit[] = []
         const javascriptRanges = ranges.filter(f => f?.languageId == languageNames.javascript && f?.type != "attribute" && f?.type != "content");
@@ -50,7 +50,7 @@ export async function htmlFormat(html: string, options?: languages.FormattingOpt
                     PlaceOpenBraceOnNewLineForControlBlocks: false,
                     PlaceOpenBraceOnNewLineForFunctions: false
                 });
-                javascriptModel.applyEdits(edits.map(m => toJsTextEdit(javascriptModel, m)));
+                javascriptModel.applyEdits(edits.map((m: any) => toJsTextEdit(javascriptModel, m)));
 
                 var indentEdits = []
                 for (let i = 0; i < javascriptModel.getLineCount() - 1; i++) {
@@ -101,8 +101,8 @@ class HtmlFormattingAdapter implements languages.DocumentFormattingEditProvider 
 }
 
 export function useHtmlFormatting() {
-    monaco.languages.html.htmlDefaults.setModeConfiguration({
-        ...monaco.languages.html.htmlDefaults.modeConfiguration,
+    monaco.html.htmlDefaults.setModeConfiguration({
+        ...monaco.html.htmlDefaults.modeConfiguration,
         documentFormattingEdits: false
     })
     monaco.languages.registerDocumentFormattingEditProvider(

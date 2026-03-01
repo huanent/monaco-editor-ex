@@ -3,8 +3,8 @@ import { Uri, languages, editor } from "../monaco"
 import type { SymbolDisplayPart } from "typescript";
 import { isSymbolString } from "../utils";
 
-export async function getJavascriptWorker(uri: Uri) {
-	const workerGetter = await monaco.languages.typescript.getJavaScriptWorker()
+export async function getJavascriptWorker(uri: Uri): Promise<any> {
+	const workerGetter = await monaco.typescript.getJavaScriptWorker()
 	return await workerGetter(uri)
 }
 

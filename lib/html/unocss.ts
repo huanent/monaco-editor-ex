@@ -1,7 +1,7 @@
 import type { CancellationToken, IDisposable, Position, editor, languages } from "../monaco";
 import { monaco } from "../monaco";
 import { createAutocomplete } from "@unocss/autocomplete"
-import { createGenerator } from "@unocss/core"
+import { createGenerator, UnoGenerator } from "@unocss/core"
 import { presetUno } from "@unocss/preset-uno"
 import tinycolor from "tinycolor2";
 import { getHtmlService, modelToDocument, toLsRange, toTextEdit } from "./utils";
@@ -328,7 +328,7 @@ function offsetToRange(model: editor.IModel, start: number, end: number) {
     );
 }
 
-let unocss: ReturnType<typeof createGenerator> | undefined = undefined
+let unocss: UnoGenerator | undefined = undefined
 
 let unocssAutocomplete: ReturnType<typeof createAutocomplete>
 let initialized = false;
@@ -341,8 +341,8 @@ function dispose() {
     disposables.length = 0;
 }
 
-export function useUnocss(config?: Parameters<typeof createGenerator>[0]) {
-    unocss = unocss ?? createGenerator({
+export async function useUnocss(config?: Parameters<typeof createGenerator>[0]) {
+    unocss = unocss ?? await createGenerator({
         presets: [presetUno()],
         ...config
     })
