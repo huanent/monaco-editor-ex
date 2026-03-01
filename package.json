@@ -1,6 +1,6 @@
 {
   "name": "monaco-editor-ex",
-  "version": "1.5.2",
+  "version": "1.55.1",
   "type": "module",
   "author": {
     "name": "huanent",
@@ -14,7 +14,7 @@
   },
   "homepage": "https://github.com/huanent/monaco-editor-ex",
   "peerDependencies": {
-    "monaco-editor": ">=0.34.1"
+    "monaco-editor": ">=0.55.1"
   },
   "keywords": [
     "monaco",
@@ -42,19 +42,19 @@
     "publish": "tsc && vite build && npm publish --registry https://registry.npmjs.org --access public"
   },
   "devDependencies": {
-    "@babel/parser": "^7.26.3",
-    "@types/js-beautify": "^1.13.3",
-    "@types/tinycolor2": "^1.4.3",
-    "@unocss/autocomplete": "^0.53.4",
-    "@unocss/preset-uno": "^0.53.4",
-    "happy-dom": "^8.2.3",
-    "monaco-editor": "^0.52.2",
+    "@babel/parser": "^7.29.0",
+    "@types/js-beautify": "^1.14.3",
+    "@types/tinycolor2": "^1.4.6",
+    "@unocss/autocomplete": "^66.6.2",
+    "@unocss/preset-uno": "^66.6.2",
+    "happy-dom": "^20.7.0",
+    "monaco-editor": "^0.55.1",
     "tinycolor2": "^1.6.0",
-    "typescript": "^5.7.2",
-    "vite": "^4.0.0",
-    "vite-plugin-dts": "^2.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-dts": "^4.5.4",
     "vitest": "^0.28.3",
-    "vscode-css-languageservice": "^6.2.2",
-    "vscode-html-languageservice": "^5.0.4"
+    "vscode-css-languageservice": "^6.3.10",
+    "vscode-html-languageservice": "^5.6.2"
   }
 }
