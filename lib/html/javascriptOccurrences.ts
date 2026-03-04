@@ -29,7 +29,7 @@ class JavascriptOccurrencesAdapter implements languages.DocumentHighlightProvide
             return;
         }
 
-        return entries.map((entry) => {
+        return entries.map((entry: any) => {
             return <languages.DocumentHighlight>{
                 range: textSpanToRange(model, entry.textSpan),
                 kind: entry.isWriteAccess

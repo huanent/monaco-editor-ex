@@ -31,8 +31,8 @@ export class Module {
     this.ast = this.parseAst(value);
     const uris = sameUris(this.uri);
     for (const i of uris) {
-      monaco.languages.typescript.javascriptDefaults.addExtraLib(value, i);
-      monaco.languages.typescript.typescriptDefaults.addExtraLib(value, i);
+      monaco.typescript.javascriptDefaults.addExtraLib(value, i);
+      monaco.typescript.typescriptDefaults.addExtraLib(value, i);
     }
   }
 
@@ -81,8 +81,8 @@ export function removeModule(uri: string) {
     const uris = sameUris(uri);
 
     for (const i of uris) {
-      monaco.languages.typescript.javascriptDefaults.addExtraLib("", i);
-      monaco.languages.typescript.typescriptDefaults.addExtraLib("", i);
+      monaco.typescript.javascriptDefaults.addExtraLib("", i);
+      monaco.typescript.typescriptDefaults.addExtraLib("", i);
     }
   }
 }
@@ -92,8 +92,8 @@ export function removeModules() {
     delete modules[key];
   }
 
-  monaco.languages.typescript.javascriptDefaults.setExtraLibs([]);
-  monaco.languages.typescript.typescriptDefaults.setExtraLibs([]);
+  monaco.typescript.javascriptDefaults.setExtraLibs([]);
+  monaco.typescript.typescriptDefaults.setExtraLibs([]);
 }
 
 

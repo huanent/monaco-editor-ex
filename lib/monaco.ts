@@ -1,4 +1,5 @@
-import type * as Monaco from "monaco-editor/esm/vs/editor/editor.api";
+// import type * as Monaco from "monaco-editor/esm/vs/editor/editor.api";
+import type * as Monaco from "monaco-editor";
 export type {
     IDisposable,
     IPosition,

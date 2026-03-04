@@ -91,7 +91,7 @@ class JavascriptSuggestAdapter implements languages.CompletionItemProvider {
         const resource = myItem.uri;
         const position = myItem.position;
         const offset = myItem.offset;
-        const workerGetter = await monaco.languages.typescript.getJavaScriptWorker()
+        const workerGetter = await monaco.typescript.getJavaScriptWorker()
         const worker = await workerGetter(resource);
         const details = await worker.getCompletionEntryDetails(
             resource.toString(),

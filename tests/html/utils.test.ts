@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { toLsPosition } from "../../lib/html/utils"
-import { Position } from "monaco-editor/esm/vs/editor/editor.api"
+import { Position } from "monaco-editor"
 
 test('toLsPosition', () => {
   const LspPosition = toLsPosition(new Position(1, 1));

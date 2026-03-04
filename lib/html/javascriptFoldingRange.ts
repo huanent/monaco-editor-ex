@@ -17,8 +17,11 @@ class JavascriptFoldingRangeAdapter implements languages.FoldingRangeProvider {
         }
 
         if(!worker.getNavigationTree) return
-        const info: ts.NavigationBarItem[] = await worker.getNavigationTree(javascriptModel.uri.toString());
+        let info: ts.NavigationBarItem[] | ts.NavigationBarItem | undefined = await worker.getNavigationTree(javascriptModel.uri.toString());
         if (!info) return;
+        if (!Array.isArray(info)) {
+            info = [info]
+        }
         return convert(info, javascriptModel);
     }
 }

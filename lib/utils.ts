@@ -92,11 +92,11 @@ export function isInnerModel(value: string | editor.IModel) {
         value = value.uri.path;
     }
 
-    if (monaco.languages.typescript.typescriptDefaults.getExtraLibs()[value]) {
+    if (monaco.typescript.typescriptDefaults.getExtraLibs()[value]) {
         return true;
     }
 
-    if (monaco.languages.typescript.javascriptDefaults.getExtraLibs()[value]) {
+    if (monaco.typescript.javascriptDefaults.getExtraLibs()[value]) {
         return true;
     }
 
